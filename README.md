@@ -38,7 +38,7 @@ Open the local URL Astro prints. For live editing, use `npm run dev`. The produc
 - [Pages](src/pages/) builds the project and Journal routes, RSS feed, sitemap, accessibility and privacy pages. [Page layout](src/layouts/Page.astro) holds shared metadata and navigation.
 - [Halo](src/components/Halo.astro) draws the eight rays around a Chi-Rho and open book. The static artwork survives reduced motion, and the rotating layer has a pause control.
 - [Styles](src/style.css) pair Bodoni Moda with Manrope, Cormorant Garamond and IBM Plex Mono. Fonts are served locally. See the [font notices](public/licences/).
-- Artwork and interface captures come from Mark’s original projects. The Empyreum plate is from [The Pilgrim’s Library](https://github.com/mbaldwinsmith/mbaldwinsmith.github.io). Project-specific licences and third-party rights continue to apply.
+- All eleven portfolio illustrations were generated for the Academy and draw on the themes of Mark’s projects. Project-specific licences and third-party rights continue to apply.
 
 ### Verification and publication
 

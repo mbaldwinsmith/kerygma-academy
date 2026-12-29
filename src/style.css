@@ -345,7 +345,7 @@ small + h3 {
 .plate {
   display: grid;
   place-items: center;
-  background: #e5dece;
+  background: #11151b;
   aspect-ratio: 1.5;
   width: 100%;
   overflow: hidden;
@@ -359,36 +359,7 @@ small + h3 {
   transition: transform 0.5s;
 }
 .plate:hover img {
-  transform: scale(1.035);
-}
-.thread,
-.aurum {
-  background: #d9c39d;
-}
-.logos,
-.psalter {
-  background: #11151b;
-}
-.rosary {
-  background: #142344;
-}
-.regula {
-  background: #cad4c9;
-}
-.feature .regula img {
-  height: 91%;
-  width: auto;
-  border: 6px solid #151518;
-  border-radius: 22px;
-  box-shadow: 0 12px 30px #0004;
-}
-.feature .thread {
-  background: radial-gradient(#fffbef, #e1d4b9);
-}
-.feature .thread img {
-  height: 85%;
-  width: auto;
-  box-shadow: 2px 12px 34px #35261333;
+  transform: scale(1.015);
 }
 .pairs,
 .grid {
@@ -697,10 +668,6 @@ small + h3 {
   .pad {
     padding-block: 54px;
   }
-  .feature .regula img {
-    border: 4px solid #151518;
-    border-radius: 12px;
-  }
   .filters button {
     padding-inline: 13px;
   }
@@ -854,43 +821,6 @@ a.collection {
 .grid .plate img {
   object-fit: cover;
 }
-.grid .angelus img {
-  width: 210%;
-  max-width: none;
-  height: auto;
-  top: -10%;
-  left: -55%;
-}
-.grid .regula img {
-  width: 175%;
-  height: auto;
-  max-width: none;
-  left: -15%;
-  top: -6%;
-}
-.grid .fiat img {
-  width: 185%;
-  height: auto;
-  max-width: none;
-  top: -17%;
-  left: -80%;
-}
-.grid .psalter img {
-  width: 155%;
-  height: auto;
-  max-width: none;
-  top: -16%;
-}
-.grid .core img {
-  width: 174%;
-  height: auto;
-  max-width: none;
-  left: -4%;
-  top: -27%;
-}
-.grid .rosary img {
-  object-position: 50% 35%;
-}
 @media (max-width: 760px) {
   .workhead {
     padding-block: 26px;
@@ -999,12 +929,6 @@ a.collection {
     margin-top: 22px;
   }
 }
-.grid .regula img {
-  width: 193%;
-  left: -18.5%;
-  top: -21%;
-  height: auto;
-}
 @media (max-width: 760px) {
   .hero .halo {
     width: min(80%, 342px);
@@ -1061,24 +985,6 @@ a.collection {
 }
 .grid .actions {
   gap: 18px;
-}
-.grid .regula img {
-  width: 211%;
-  left: -22%;
-  top: -25%;
-}
-.grid .regula,
-.grid .angelus {
-  border: 1px solid #c2b8a6;
-  box-shadow: inset 0 0 0 5px #fff;
-}
-.grid .regula:after,
-.grid .angelus:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 10px #272827;
-  pointer-events: none;
 }
 @media (min-width: 761px) {
   .grid article.wide {
@@ -1179,10 +1085,6 @@ a.collection {
   }
   .hero .pause {
     bottom: 0;
-  }
-  .grid .regula:after,
-  .grid .angelus:after {
-    box-shadow: inset 0 0 0 5px #272827;
   }
 }
 @media (max-width: 760px) {

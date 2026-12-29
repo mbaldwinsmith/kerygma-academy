@@ -77,11 +77,7 @@ import { collections, works } from "../data.js";
             class={"plate " + w.id}
             aria-label={"View " + w.title + " case study"}
           >
-            {i === 2 ? (
-              <img src="/art/mobile.webp" alt={w.alt} loading="lazy" />
-            ) : (
-              <Art w={w} />
-            )}
+            <Art w={w} />
           </a>
           <div>
             <small>

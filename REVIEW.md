@@ -38,4 +38,4 @@ Twelve AI reviewers considered the work from different perspectives. Scores refl
 
 ## Publication notes
 
-The edition uses the existing public email and the kerygma.academy apex domain. No unverified social profiles, analytics, form service or external media players are embedded. Empyreum uses the Library’s illustrated plate and links to the live interactive reader. The studio does not host the entire Scripture application.
+The edition uses the existing public email and the kerygma.academy apex domain. No unverified social profiles, analytics, form service or external media players are embedded. All eleven works have bespoke Academy illustrations. Empyreum links to the live interactive reader. The studio does not host the entire Scripture application.

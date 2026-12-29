@@ -20,7 +20,7 @@ export const works = [
     "Select the Virgin Mary in Figures and compare the Marian and ecclesial readings of Revelation 12.",
     "https://www.empyreum.live/",
     "empyreum",
-    "A Bible beneath a constellation of golden stars",
+    "Golden constellations rise from an open Bible towards an eight-pointed star.",
   ],
   [
     "thread",
@@ -35,7 +35,7 @@ export const works = [
     "Read The Exile, then skip ahead to Communion. Return to the beginning and notice how the intervening poems change the ending.",
     "https://thegoldenthread.garden/",
     "the_golden_thread",
-    "A white lotus against a field of golden circles",
+    "A golden thread winds through a white lotus reflected in dark water.",
   ],
   [
     "regula",
@@ -50,7 +50,7 @@ export const works = [
     "Choose one practice for today. Come back this evening and reflect on the person who most needed your attention.",
     null,
     "regula",
-    "Regula’s daily prayer and reflection screen",
+    "From a cloister arch, the rising sun and a cypress are reflected in a still pool.",
   ],
   [
     "angelus",
@@ -65,7 +65,7 @@ export const works = [
     "At noon, leave a little silence between the response and each Hail Mary.",
     "https://angelus.live/",
     "angelus",
-    "The Angelus with the opening versicle and response",
+    "A bronze bell and white lilies above fields at dusk.",
   ],
   [
     "rosary",
@@ -80,7 +80,7 @@ export const works = [
     "Begin with the Joyful Mysteries. Read the Annunciation in silence before opening the first recording.",
     null,
     "rosary",
-    "Mary holding the Christ Child against blue and gold",
+    "A Marian medal and five pearl beads lead to a gold crucifix beside two ivory roses.",
   ],
   [
     "psalter",
@@ -95,7 +95,7 @@ export const works = [
     "Open the first kathisma. Pause after its first stasis and listen for a phrase that stays with you.",
     null,
     "kathisma_psalter",
-    "Opening screen of the Kathisma Psalter",
+    "A golden lyre engraved with a tree stands beside an olive branch under a crescent moon.",
   ],
   [
     "fiat",
@@ -110,7 +110,7 @@ export const works = [
     "Look through the preparation before choosing a date. Give the opening reading a few unhurried minutes.",
     "https://consecration.live/",
     "consecration",
-    "The preparation planner for Consecration",
+    "Mary bows her head between white lilies, her blue mantle encircled by stars.",
   ],
   [
     "aurum",
@@ -125,7 +125,7 @@ export const works = [
     "Begin with the darkness of Nigredo and follow the changes of colour through to the phoenix of Rubedo.",
     null,
     "aurum-cordis",
-    "A gold cross within an illuminated circular border",
+    "A red and gold phoenix rises from the flames with a luminous heart.",
   ],
   [
     "logos",
@@ -140,7 +140,7 @@ export const works = [
     "Follow the first act and notice which speaker you instinctively trust. Ask yourself when that changes.",
     null,
     "the-machine-and-the-logos",
-    "A luminous cross in fractal stained glass",
+    "A human and a mechanical figure face one another across a radiant cross.",
   ],
   [
     "codex",
@@ -155,7 +155,7 @@ export const works = [
     "Choose a familiar term and consider how it might sound to someone standing at the edge of the community.",
     null,
     "kerygma_codex",
-    "A cross framed by a golden mandorla",
+    "An olive sprig rises from an ivory bowl whose cracks are mended with gold.",
   ],
   [
     "core",
@@ -170,7 +170,7 @@ export const works = [
     "Choose a session with a friend and each bring one unanswered question to your next conversation.",
     null,
     "core",
-    "CORE’s invitation to explore the Christian faith",
+    "Open doors reveal a sunlit path winding towards a hilltop chapel.",
   ],
 ].map(
   (
