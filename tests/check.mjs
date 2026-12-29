@@ -74,6 +74,25 @@ try {
         console.log(width, "initial bytes", result.bytes);
         await t.locator(".pause").click();
         assert(await t.locator(".paused").count());
+        const samples = await t.locator(".orbit").evaluate((ring) => {
+          const [animation] = ring.getAnimations();
+          const duration = animation.effect.getTiming().duration;
+          const centre = new DOMPoint(0, 0);
+          const fixed = centre.matrixTransform(ring.ownerSVGElement.getScreenCTM());
+          return Array.from({ length: 25 }, (_, i) => {
+            animation.currentTime = (duration * i) / 24;
+            const matrix = ring.getScreenCTM();
+            const point = centre.matrixTransform(matrix);
+            return {
+              drift: Math.hypot(point.x - fixed.x, point.y - fixed.y),
+              angle: Math.atan2(matrix.b, matrix.a),
+            };
+          });
+        });
+        const drift = Math.max(...samples.map((s) => s.drift));
+        console.log(width, "maximum halo drift (px)", drift);
+        assert(drift < 0.5, "The halo must stay centred on the fixed emblem");
+        assert(Math.abs(samples[6].angle - Math.PI / 2) < 0.001);
         await t.locator(".pause").click();
         await t.emulateMedia({ reducedMotion: "reduce" });
         assert(await t.locator(".pause").isHidden());

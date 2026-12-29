@@ -247,9 +247,9 @@ small + h3 {
   pointer-events: none;
 }
 .orbit {
-  transform-origin: 0 0;
   animation: turn 120s linear infinite;
-  transform-box: view-box;
+  /* Rotate around the ring itself within the negative-origin SVG viewBox. */
+  transform-box: fill-box;
   transform-origin: center;
 }
 .base {
