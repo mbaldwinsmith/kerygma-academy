@@ -1,6 +1,6 @@
 # Luminous Edition · 29 December 2026
 
-Review candidate for Kerygma Academy. No deployment is included. The public-facing Journal pieces, studio copy and case studies are editorial drafts pending the founder’s approval.
+Pre-publication record for the Luminous Edition, approved for publication on 29 December 2026.
 
 ## Independent reviews
 
@@ -36,6 +36,6 @@ Twelve AI reviewers considered the work from different perspectives. Scores refl
 - Automated axe WCAG tag checks passed on all 21 routes at 1440 and 412. Manual keyboard checks confirmed the last card opens CORE. No physical device or screen reader session was performed.
 - Local homepage Lighthouse performance measured 99 desktop and 98 mobile. Accessibility, best practices and SEO each measured 100 in both presets. Production response time, caching, DNS, indexing and external endpoints remain unverified.
 
-## Before publication
+## Publication notes
 
-Confirm the copy, three journal drafts, existing public email and the proposed apex domain. Add actual publication dates when publishing. No unverified social profiles, analytics, form service or external media players are embedded. Empyreum uses the Library’s illustrated plate and links to the live interactive reader. The studio does not host the entire Scripture application.
+The edition uses the existing public email and the kerygma.academy apex domain. No unverified social profiles, analytics, form service or external media players are embedded. Empyreum uses the Library’s illustrated plate and links to the live interactive reader. The studio does not host the entire Scripture application.
