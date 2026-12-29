@@ -1,0 +1,11 @@
+---
+import { posts } from "../data.js";
+---
+
+{posts.map((p) => (
+  <a class="entry" href={p.path}>
+    <small>{p.category}</small>
+    <span>{p.title}</span>
+    <b aria-hidden="true">→</b>
+  </a>
+))}

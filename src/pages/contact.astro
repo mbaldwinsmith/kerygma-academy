@@ -1,0 +1,80 @@
+---
+import Page from "../layouts/Page.astro";
+import { github } from "../data.js";
+---
+
+<Page
+  title="Contact"
+  desc="Contact Mark Baldwin-Smith at Kerygma Academy in Cambridge about collaborations, project feedback and corrections."
+>
+  <div class="reading pad">
+    <small class="line">Contact · Cambridge, England</small>
+    <h1>
+      Let’s make something <em>beautiful.</em>
+    </h1>
+    <p>
+      You’ll be writing directly to Mark Baldwin-Smith, the Cambridge poet and
+      developer behind Kerygma Academy.
+    </p>
+    <p>
+      Enquiries about prayer apps, interactive learning resources and digital
+      editions are welcome. Tell Mark who the project is for, what they should
+      be able to do and any dates or budget you have in mind. If a deadline
+      matters, include it in the subject line.
+    </p>
+    <a
+      class="button"
+      href="mailto:mb110413@gmail.com?subject=Kerygma%20Academy%20enquiry"
+    >
+      Email Mark{" "}
+      <svg
+        aria-hidden="true"
+        width="15"
+        height="15"
+        viewBox="0 0 16 16"
+        class="arrow"
+      >
+        <path
+          d="M3 13L13 3M3 3H13V13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      </svg>
+    </a>
+    <p>
+      Or copy the address
+      <br />
+      <strong>mb110413@gmail.com</strong>
+    </p>
+    <h2>What happens next?</h2>
+    <p>
+      Mark reviews each idea alongside existing work. The first conversation is
+      about fit, scope and availability. There’s no fixed reply time or
+      automatic booking.
+    </p>
+    <h2>Feedback and corrections</h2>
+    <p>
+      Tell us which project you were using and what you noticed. For a technical
+      problem, the page address and your device are helpful. Please leave out
+      private journal entries and prayer intentions.
+    </p>
+    <a class="text" href={github}>
+      Find Mark on GitHub{" "}
+      <svg
+        aria-hidden="true"
+        width="15"
+        height="15"
+        viewBox="0 0 16 16"
+        class="arrow"
+      >
+        <path
+          d="M3 13L13 3M3 3H13V13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      </svg>
+    </a>
+  </div>
+</Page>

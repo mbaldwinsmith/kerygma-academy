@@ -1,0 +1,183 @@
+---
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/bodoni-moda/latin-400.css";
+import "@fontsource/bodoni-moda/latin-400-italic.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "../style.css";
+import { github, library } from "../data.js";
+const {
+  title,
+  desc,
+  image = "/share.jpg",
+  kind = "WebPage",
+  missing = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const social = new URL(image, Astro.site).href;
+const name = title + " · Kerygma Academy";
+const org = {
+  "@type": "Organization",
+  name: "Kerygma Academy",
+  url: Astro.site.href,
+  founder: { "@type": "Person", name: "Mark Baldwin-Smith", url: library },
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Astro.url.pathname === "/" && (
+      <link rel="preload" as="image" href="/dust.svg" />
+    )}
+    <title>{name}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#101114" />
+    {missing ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/rss.xml"
+      title="Academy Journal"
+    />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:type"
+      content={kind === "Article" ? "article" : "website"}
+    />
+    <meta property="og:image" content={social} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": kind,
+        name: title,
+        headline: title,
+        description: desc,
+        image: social,
+        url: canonical,
+        publisher: org,
+        author: org,
+      })}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <img src="/mark.svg" width="48" height="48" alt="" />
+          Kerygma <span>Academy</span>
+        </a>
+        <nav aria-label="Primary">
+          {["Work", "Studio", "Journal", "Contact"].map((n, i) => (
+            <a
+              href={"/" + n.toLowerCase() + "/"}
+              aria-current={
+                Astro.url.pathname.startsWith("/" + n.toLowerCase() + "/")
+                  ? "location"
+                  : undefined
+              }
+            >
+              {n}
+              {i === 3 && (
+                <span aria-hidden="true">
+                  {" "}
+                  <svg
+                    aria-hidden="true"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    class="arrow"
+                  >
+                    <path
+                      d="M3 13L13 3M3 3H13V13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                </span>
+              )}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        {Astro.url.pathname != "/contact/" && (
+          <div class="invitation">
+            <h2>
+              Let’s make something <em>beautiful.</em>
+            </h2>
+            <a class="button" href="/contact/">
+              Start a conversation <span>→</span>
+            </a>
+          </div>
+        )}
+        <div class="foot">
+          <a class="brand" href="/">
+            <img src="/mark.svg" alt="" width="38" height="38" />
+            Kerygma <span>Academy</span>
+          </a>
+          <a href={library}>
+            The Pilgrim’s Library{" "}
+            <svg
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              class="arrow"
+            >
+              <path
+                d="M3 13L13 3M3 3H13V13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+            </svg>
+          </a>
+          <a href={github}>
+            GitHub{" "}
+            <svg
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              class="arrow"
+            >
+              <path
+                d="M3 13L13 3M3 3H13V13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+            </svg>
+          </a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/access/">Accessibility</a>
+        </div>
+        <p class="label">© 2026 Mark Baldwin-Smith · Cambridge, England</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+---
+import Art from "../components/Art.astro";
+import Page from "../layouts/Page.astro";
+import Halo from "../components/Halo.astro";
+import List from "../components/List.astro";
+import { collections, works } from "../data.js";
+---
+
+<Page
+  title="Independent Christian Creative Studio in Cambridge"
+  desc="Kerygma Academy is an independent Christian creative studio in Cambridge, England. Explore digital works for prayer, reading and discovery."
+>
+  <section class="hero">
+    <div class="wrap lead">
+      <div class="intro">
+        <small class="line">Independent Christian studio</small>
+        <h1>
+          Ancient wisdom.
+          <br />
+          Contemporary
+          <br />
+          <em>craft.</em>
+        </h1>
+        <p>
+          We create digital spaces for prayer, poetry and the exploration of
+          Christian tradition.
+        </p>
+        <div class="actions">
+          <a href="/work/" class="button">
+            Explore our work{" "}
+            <span>
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                class="arrow"
+              >
+                <path
+                  d="M3 13L13 3M3 3H13V13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+              </svg>
+            </span>
+          </a>
+          <a class="text" href="/studio/">
+            The studio <span>→</span>
+          </a>
+        </div>
+      </div>
+      <Halo />
+      <button class="pause" hidden aria-label="Pause rotation">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M3 2h3v12H3zm7 0h3v12h-3z" />
+        </svg>
+      </button>
+    </div>
+    <div class="wrap base">
+      <small>Cambridge, England · 2026</small>
+      <a href="#first-work">Empyreum ↓</a>
+    </div>
+  </section>
+  <section id="selected" class="paper">
+    <div class="wrap pad">
+      <div class="row">
+        <h2>Selected works</h2>
+        <a class="text" href="/work/">
+          All {works.length} works →
+        </a>
+      </div>
+      {works.slice(0, 3).map((w, i) => (
+        <article id={i === 0 ? "first-work" : undefined} class="feature">
+          <a
+            href={w.path}
+            class={"plate " + w.id}
+            aria-label={"View " + w.title + " case study"}
+          >
+            {i === 2 ? (
+              <img src="/art/mobile.webp" alt={w.alt} loading="lazy" />
+            ) : (
+              <Art w={w} />
+            )}
+          </a>
+          <div>
+            <small>
+              {w.num} &nbsp; / &nbsp; {w.category}
+            </small>
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+            <div class="actions">
+              <a class="text" href={w.url}>
+                {w.cta}{" "}
+                <svg
+                  aria-hidden="true"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  class="arrow"
+                >
+                  <path
+                    d="M3 13L13 3M3 3H13V13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+              </a>
+              <a href={w.path} aria-label={"Behind the work · " + w.title}>
+                Behind the work →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="wrap pad">
+    <small class="line">Collections</small>
+    <h2>Find your way in</h2>
+    <div class="pairs">
+      {collections.map((c) => (
+        <a
+          class="collection"
+          href={"/work/?collection=" + collections.indexOf(c) + "#catalogue"}
+        >
+          <span aria-hidden="true">
+            {["✧", "❧", "☼", "◇"][collections.indexOf(c)]}
+          </span>
+          {c} →
+          <p>
+            {works
+              .filter((w) => w.category === c)
+              .map((w) => w.title)
+              .join(" · ")}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="statement">
+    <div class="wrap pad">
+      <img src="/mark.svg" width="56" height="56" alt="" />
+      <small>John 1 · 1</small>
+      <h2>In the beginning was the Word.</h2>
+      <p>
+        We make things that reward attention, encourage curiosity and leave room
+        for silence.
+      </p>
+      <a class="text" href="/studio/">
+        Why we create →
+      </a>
+    </div>
+  </section>
+  <section class="paper">
+    <div class="wrap pad">
+      <div class="row">
+        <h2>Journal</h2>
+        <a href="/journal/" class="text">
+          All notes →
+        </a>
+      </div>
+      <List />
+    </div>
+  </section>
+  <script is:inline>
+    const motion = document.querySelector(".pause");
+    motion.hidden = false;
+    motion.onclick = () => {
+      const stopped = motion.parentElement.classList.toggle("paused");
+      motion.setAttribute(
+        "aria-label",
+        stopped ? "Resume rotation" : "Pause rotation",
+      );
+      motion
+        .querySelector("path")
+        .setAttribute(
+          "d",
+          stopped ? "M3 2L14 8L3 14Z" : "M3 2h3v12H3zm7 0h3v12h-3z",
+        );
+    };
+  </script>
+</Page>

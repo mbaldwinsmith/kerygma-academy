@@ -1,0 +1,132 @@
+---
+import Art from "../../components/Art.astro";
+import Page from "../../layouts/Page.astro";
+import { works, subjects, collections } from "../../data.js";
+export const getStaticPaths = () =>
+  works.map((w, i) => ({
+    params: { slug: w.id },
+    props: { w, next: works[(i + 1) % works.length] },
+  }));
+const { w, next } = Astro.props;
+const catalogue = works.map((x) => ({
+  path: x.path,
+  title: x.title,
+  cat: collections.indexOf(x.category),
+  tags: x.tags,
+}));
+---
+
+<Page
+  title={w.title + " · " + subjects[w.id]}
+  desc={w.desc}
+  image={w.image}
+  kind="CreativeWork"
+>
+  <div class="wrap pad case">
+    <div>
+      <a class="label" id="return" href="/work/">
+        ← Work
+      </a>
+      <small>
+        {" "}
+        {w.num} / {w.category}
+      </small>
+      <h1>{w.title}</h1>
+      <p>{w.desc}</p>
+      <div class="actions">
+        <a class="button" href={w.url}>
+          {w.cta}{" "}
+          <svg
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            class="arrow"
+          >
+            <path
+              d="M3 13L13 3M3 3H13V13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+        </a>
+        <a class="text" href={w.repo}>
+          Source code{" "}
+          <svg
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            class="arrow"
+          >
+            <path
+              d="M3 13L13 3M3 3H13V13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <a class={"plate " + w.id} href={w.url}>
+      <Art w={w} eager />
+    </a>
+  </div>
+  <section class="paper">
+    <div class="reading pad">
+      <small class="line">Behind the work</small>
+      <h2>The question</h2>
+      <p>{w.question}</p>
+      <h2>The design</h2>
+      <p>{w.design}</p>
+      <p>{w.craft}</p>
+      <aside>
+        <h2>Try this</h2>
+        <p>{w.tryIt}</p>
+        <a href={w.url} class="text">
+          {w.cta}{" "}
+          <svg
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            class="arrow"
+          >
+            <path
+              d="M3 13L13 3M3 3H13V13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+        </a>
+      </aside>
+      <a class="entry" data-items={JSON.stringify(catalogue)} href={next.path}>
+        <small>Next work</small>
+        <span>{next.title}</span> →
+      </a>
+    </div>
+  </section>
+  <script>
+    import { selection } from "../../filters.js";
+    const link = document.querySelector("[data-items]");
+    const { list, suffix } = selection(
+      location.search,
+      JSON.parse(link.dataset.items),
+    );
+    const position = list.findIndex((w) => w.path === location.pathname);
+    if (suffix && position >= 0) {
+      document.querySelector("#return").href = "/work/" + suffix + "#catalogue";
+      document.querySelector("#return").textContent = "← Filtered works";
+      const next = list[(position + 1) % list.length];
+      link.href =
+        list.length > 1 ? next.path + suffix : "/work/" + suffix + "#catalogue";
+      link.querySelector("small").textContent =
+        list.length > 1 ? "Next in selection" : "Your selection";
+      link.querySelector("span").textContent =
+        list.length > 1 ? next.title : "Return to filters";
+    }
+  </script>
+</Page>

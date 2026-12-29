@@ -1,0 +1,160 @@
+---
+import Art from "../../components/Art.astro";
+import Page from "../../layouts/Page.astro";
+import { works, collections } from "../../data.js";
+---
+
+<Page
+  title="Work"
+  desc="Browse eleven digital projects by Kerygma Academy, from Scripture maps and prayer companions to illuminated books and poetry."
+>
+  <div class="wrap pad workhead">
+    <small class="line">The portfolio</small>
+    <h1>Our work</h1>
+    <p>Read the case study or launch a project.</p>
+  </div>
+  <section class="paper">
+    <div class="wrap pad workhead" id="catalogue">
+      <div class="filters" hidden>
+        <div role="group" aria-label="Purpose">
+          {["All", "Pray", "Read", "Explore", "Learn", "Reflect"].map((v) => (
+            <button aria-pressed="false">{v}</button>
+          ))}
+        </div>
+        <label>
+          Collection{" "}
+          <select>
+            <option value="">All collections</option>
+            {collections.map((c, i) => (
+              <option value={i}>{c}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div class="results">
+        <p role="status"></p>
+        <button hidden id="clear">
+          Clear filters
+        </button>
+      </div>
+      <div class="grid">
+        {works.map((w) => (
+          <article
+            data-cat={collections.indexOf(w.category)}
+            data-tags={w.tags}
+          >
+            <a href={w.path} aria-label={"View " + w.title}>
+              <div class={"plate " + w.id}>
+                <Art w={w} />
+              </div>
+            </a>
+            <small>
+              {w.num} / {w.category}
+            </small>
+            <h2>{w.title}</h2>
+            <p>{w.desc}</p>
+            <div class="actions">
+              <a
+                href={w.path}
+                aria-label={"Case study for " + w.title}
+                class="text"
+              >
+                Case study →
+              </a>
+              <a href={w.url}>
+                <span class="hidden-name">{w.title} · </span>Launch{" "}
+                <svg
+                  aria-hidden="true"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  class="arrow"
+                >
+                  <path
+                    d="M3 13L13 3M3 3H13V13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+              </a>
+            </div>
+            <a hidden class="back" href="#catalogue">
+              ↑ Back to filters
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script>
+    import { selection } from "../../filters.js";
+    const box = document.querySelector(".filters"),
+      sel = box.querySelector("select"),
+      buttons = [...box.querySelectorAll("button")],
+      cards = [...document.querySelectorAll("[data-cat]")],
+      reset = document.querySelector("#clear");
+    const items = cards.map((c) => ({
+      ...c.dataset,
+      card: c,
+      path: c.querySelector("a").pathname,
+    }));
+    box.hidden = false;
+    function show() {
+      const { list, group, tag, suffix } = selection(location.search, items);
+      sel.value = group;
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.textContent === tag)),
+      );
+      items.forEach(({ card, path }) => {
+        card.hidden = !list.some((i) => i.card === card);
+        card
+          .querySelectorAll('a[href^="/work/"]')
+          .forEach((a) => (a.href = path + suffix));
+        card.classList.remove("wide");
+      });
+      list.forEach(
+        ({ card }, i) =>
+          (card.querySelector(".back").hidden =
+            list.length < 4 ||
+            (((i + 1) % 4 !== 0 || i === list.length - 2) &&
+              i !== list.length - 1)),
+      );
+      if (list.length % 2) list.at(-1).card.classList.add("wide");
+      const n = list.length;
+      reset.hidden = !suffix;
+      document.querySelector("[role=status]").textContent = n
+        ? n +
+          " " +
+          (n === 1 ? "work" : "works") +
+          " · " +
+          [tag, group ? sel.selectedOptions[0].textContent : ""]
+            .filter(Boolean)
+            .join(" · ")
+        : "No matches. Try another purpose or clear the filters.";
+    }
+    function filter(key, value) {
+      const q = new URLSearchParams(location.search);
+      if (value) q.set(key, value);
+      else q.delete(key);
+      history.pushState(
+        null,
+        "",
+        location.pathname + selection(q, items).suffix + "#catalogue",
+      );
+      show();
+    }
+    buttons.forEach(
+      (b) => (b.onclick = () => filter("purpose", b.textContent)),
+    );
+    sel.onchange = () => filter("collection", sel.value);
+    reset.onclick = () => {
+      history.pushState(null, "", location.pathname + "#catalogue");
+      show();
+      buttons[0].focus();
+    };
+    window.addEventListener("popstate", show);
+    window.addEventListener("pageshow", show);
+    show();
+  </script>
+</Page>

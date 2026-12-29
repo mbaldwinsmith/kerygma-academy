@@ -1,0 +1,113 @@
+---
+import Page from "../layouts/Page.astro";
+import Halo from "../components/Halo.astro";
+import { library } from "../data.js";
+---
+
+<Page
+  title="The studio"
+  desc="Meet Mark Baldwin-Smith and discover the Christian tradition, creative principles and editorial process behind Kerygma Academy."
+>
+  <div class="wrap pad case">
+    <div>
+      <small class="line">The studio · Cambridge</small>
+      <h1>
+        Why we <em>create</em>
+      </h1>
+      <p>
+        A poem can make a stranger feel at home. A prayer book can give a tired
+        person words. We want the things we make for a screen to offer that same
+        hospitality.
+      </p>
+    </div>
+    <div class="seal paused">
+      <Halo />
+    </div>
+  </div>
+  <section class="paper">
+    <div class="wrap pad">
+      <small class="line">Our principles</small>
+      <h2>What shapes the work</h2>
+      <div class="pairs">
+        {[
+          [
+            "Beauty",
+            "A line break, the colour of a page, the interval between two notes. Each is a way of caring for the person who will encounter it.",
+          ],
+          [
+            "Depth",
+            "A line between two stars in Empyreum raises a question. We want readers to be able to follow it back to the texts that inspired it.",
+          ],
+          [
+            "Hospitality",
+            "The visitor who has never prayed the Angelus should find a place beside the person who knows every response by heart.",
+          ],
+          [
+            "Stewardship",
+            "Attention is a gift. A prayer companion ought to know when to fall silent, and a private reflection should remain private.",
+          ],
+        ].map(([title, copy]) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="reading pad">
+    <small class="line">The name and the mark</small>
+    <h2>A word carried outwards</h2>
+    <p>
+      <i>Kerygma</i> means proclamation. In Christian tradition it is the
+      announcement of the good news of Jesus Christ. The Academy is a place to
+      learn through making, reading and conversation.
+    </p>
+    <p>
+      Our emblem joins the first two Greek letters of Christ’s name, Chi and
+      Rho, above an open book. Eight rays carry the image outwards, a reference
+      to the eighth day, the Christian image of new creation.
+    </p>
+    <h2>One maker in Cambridge</h2>
+    <p>
+      Kerygma Academy is the independent studio of Mark Baldwin-Smith, a poet,
+      developer and psychology student in Cambridge, England. His work draws on
+      the Catholic tradition and the ordinary experience of welcoming people
+      across a bar.
+    </p>
+    <p>
+      The Academy presents the studio’s work and the choices behind it. The
+      Pilgrim’s Library is Mark’s personal collection, where the same projects
+      sit alongside his poems, essays and story.
+    </p>
+    <a class="text" href={library}>
+      Meet Mark at The Pilgrim’s Library{" "}
+      <svg
+        aria-hidden="true"
+        width="15"
+        height="15"
+        viewBox="0 0 16 16"
+        class="arrow"
+      >
+        <path
+          d="M3 13L13 3M3 3H13V13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      </svg>
+    </a>
+    <h2>Working with AI</h2>
+    <p>
+      Mark uses AI tools including Codex to develop software, draft material and
+      examine designs from different perspectives. These reviews can catch a
+      clipped line or a missing description. They cannot tell us how it feels to
+      pray with an app after a long day.
+    </p>
+    <p>
+      Mark retains editorial responsibility for the work. If you find a passage,
+      attribution or design choice that deserves a second look,{" "}
+      <a href="/contact/">please tell us</a>.
+    </p>
+  </div>
+</Page>

@@ -1,0 +1,41 @@
+---
+import Page from "../../layouts/Page.astro";
+import List from "../../components/List.astro";
+---
+
+<Page
+  title="Journal"
+  desc="Short essays from Kerygma Academy about designing for attention, reading Scripture and publishing poetry online."
+>
+  <div class="wrap pad">
+    <small class="line">Notes from the studio</small>
+    <h1>Journal</h1>
+    <p>
+      On the decisions behind the work, from a single line of verse to a sky
+      full of stars.
+    </p>
+    <a class="text" href="/rss.xml">
+      Subscribe via RSS{" "}
+      <svg
+        aria-hidden="true"
+        width="15"
+        height="15"
+        viewBox="0 0 16 16"
+        class="arrow"
+      >
+        <path
+          d="M3 13L13 3M3 3H13V13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      </svg>
+    </a>
+  </div>
+  <section class="paper">
+    <div class="wrap pad">
+      <h2 class="row">Latest notes</h2>
+      <List />
+    </div>
+  </section>
+</Page>

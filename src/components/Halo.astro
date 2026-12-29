@@ -1,0 +1,105 @@
+---
+let seed = 27;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+---
+
+<svg
+  class="halo"
+  viewBox="-350 -350 700 700"
+  aria-hidden="true"
+  fill="none"
+  stroke="#e9be74"
+  stroke-width=".85"
+>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffbe58" stop-opacity=".31" />
+      <stop offset=".46" stop-color="#c17922" stop-opacity=".1" />
+      <stop offset="1" stop-color="#bd7627" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="foil" x2="1" y2="1">
+      <stop stop-color="#ac7133" />
+      <stop offset=".38" stop-color="#ffe9b9" />
+      <stop offset=".62" stop-color="#c9934b" />
+      <stop offset=".9" stop-color="#fff1cb" />
+    </linearGradient>
+    <path
+      id="spark"
+      d="M0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0Q-1-1 0-14"
+      fill="#ffedc3"
+      stroke="none"
+    />
+    <g id="sector">
+      {repeat(40, (i) => (
+        <path
+          class={i % 2 ? "fine" : ""}
+          transform={"rotate(" + i * 1.125 + ")"}
+          d={
+            "M0 -" +
+            (101 + Math.floor(rand() * 68)) +
+            "V-" +
+            Math.round(187 + rand() * 78)
+          }
+          opacity={rand() * 0.7 + 0.18}
+        />
+      ))}
+      {repeat(15, (i) => (
+        <path
+          transform={"rotate(" + i * 3 + ")"}
+          d={"M0 -267V-" + (i % 5 ? 273 : 282)}
+        />
+      ))}
+      <path d="M0-301V-123M-4-283L0-292L4-283L0-274Z" fill="#ecbe70" />
+      <circle cy="-238" r="5" fill="#171617" />
+      <path d="M0-238Q93-150 0 0Q-93-150 0-238Z" opacity=".68" />
+      <path d="M0-228Q80-150 0 0Q-80-150 0-228Z" opacity=".44" />
+    </g>
+  </defs>
+  <circle r="350" fill="url(#glow)" stroke="none" />
+  <g class="orbit">
+    {repeat(8, (i) => (
+      <use href="#sector" transform={"rotate(" + i * 45 + ")"} />
+    ))}
+    {repeat(16, (i) => (
+      <circle
+        r="98"
+        cy="-104"
+        transform={"rotate(" + i * 22.5 + ")"}
+        opacity=".46"
+      />
+    ))}
+    {[106, 111, 154, 206, 232, 238, 262, 265, 285, 299].map((r, i) => (
+      <circle
+        r={r}
+        opacity={i % 2 ? 0.44 : 0.86}
+        stroke-dasharray={r === 154 || r === 285 ? "1 5" : "none"}
+      />
+    ))}
+    {repeat(8, (i) => (
+      <g transform={"rotate(" + (i * 45 + 22.5) + ")"}>
+        <circle cy="-262" r="8" fill="#181615" />
+        <circle cy="-262" r="4.5" fill="#f4cb87" />
+        <use href="#spark" y="-212" />
+      </g>
+    ))}
+  </g>
+  {repeat(8, (i) => (
+    <g transform={"rotate(" + i * 45 + ")"}>
+      <path d="M0-339L5-298L0-245L-5-298Z" fill="url(#foil)" />
+      <use href="#spark" y="-298" />
+    </g>
+  ))}
+  <circle r="101" fill="#151516" />
+  <circle r="97" stroke-dasharray="1 4" />
+  <circle r="95" fill="url(#glow)" stroke="none" />
+  <g stroke="url(#foil)" stroke-width="7">
+    <path d="M0 76V-68C58-83 58-14 0-18M-54-40L51 49M54-40L-51 49" />
+    <path
+      stroke-width="3"
+      d="M-70 28Q-22 35 0 70Q22 35 70 28M-66 39Q-22 48 0 72Q22 48 66 39"
+    />
+  </g>
+  <use href="#spark" x="-62" />
+  <use href="#spark" x="62" />
+</svg>

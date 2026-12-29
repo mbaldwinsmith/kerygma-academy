@@ -1,0 +1,14 @@
+---
+const { w, eager = false } = Astro.props;
+const responsive = ["thread", "empyreum", "logos", "aurum"].includes(w.id);
+---
+
+<picture>
+  {responsive && (
+    <source
+      media="(max-width: 760px)"
+      srcset={"/art/" + w.id + "-small.webp"}
+    />
+  )}
+  <img alt={w.alt} src={w.image} loading={eager ? "eager" : "lazy"} />
+</picture>
